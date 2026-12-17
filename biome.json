@@ -1,0 +1,106 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"assist": {
+		"actions": {
+			"source": {
+				"organizeImports": "on",
+				"useSortedAttributes": "on",
+				"useSortedInterfaceMembers": "on",
+				"useSortedKeys": "on",
+				"useSortedPackageJson": "on"
+			}
+		},
+		"enabled": true
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		}
+	},
+	"files": {
+		"ignoreUnknown": false
+	},
+	"formatter": {
+		"bracketSpacing": true,
+		"enabled": true,
+		"expand": "always",
+		"useEditorconfig": true
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"formatter": {
+			"attributePosition": "multiline",
+			"enabled": true,
+			"indentScriptAndStyle": true,
+			"selfCloseVoidElements": "always",
+			"trailingNewline": false
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"arrowParentheses": "always",
+			"quoteStyle": "single",
+			"semicolons": "asNeeded",
+			"trailingCommas": "none"
+		}
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"nursery": {
+				"useTailwindShorthandClasses": "warn",
+				"useTailwindSortedClasses": "warn",
+				"useTailwindStaticClassStrings": "warn",
+				"useTailwindVariablesShorthand": "warn"
+			},
+			"preset": "recommended",
+			"style": {
+				"useBlockStatements": "warn",
+				"useConsistentArrowReturn": {
+					"level": "warn",
+					"options": {
+						"style": "always"
+					}
+				},
+				"useImportType": {
+					"level": "warn",
+					"options": {
+						"style": "separatedType"
+					}
+				},
+				"useVueMultiWordComponentNames": "off"
+			}
+		}
+	},
+	"overrides": [
+		{
+			"assist": {
+				"actions": {
+					"source": {
+						"useSortedKeys": "off"
+					}
+				}
+			},
+			"includes": [
+				"package.json"
+			]
+		},
+		{
+			"includes": [
+				"**/*.vue"
+			],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUnusedImports": "info",
+						"noUnusedVariables": "info"
+					}
+				}
+			}
+		}
+	],
+	"vcs": {
+		"clientKind": "git",
+		"enabled": true
+	}
+}

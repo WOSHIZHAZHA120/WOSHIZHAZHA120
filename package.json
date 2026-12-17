@@ -1,0 +1,21 @@
+{
+	"type": "module",
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.11",
+		"@resvg/resvg-js": "^2.6.2",
+		"css-tree": "^3.2.1",
+		"es-toolkit": "^1.54.0",
+		"he": "^2.0.0",
+		"highlight.js": "^11.12.0",
+		"lowlight": "^3.3.0",
+		"octokit": "^5.0.7",
+		"sort-keys": "^6.0.1"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "nub",
+			"version": "latest",
+			"onFail": "ignore"
+		}
+	}
+}

@@ -1,0 +1,39 @@
+on:
+    push:
+    schedule:
+        - cron: "0 0 * * *"
+    workflow_dispatch:
+
+permissions:
+    contents: write
+
+concurrency:
+    group: generate
+    cancel-in-progress: true
+
+jobs:
+    generate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: latest
+            - run: npm i -g @nubjs/nub
+            - run: nub ci
+            - run: node src/generate.js
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GENERATE_TOKEN }}
+                  GITHUB_LOGIN: ${{ github.repository_owner }}
+                  TOP_N: 10
+            - run: |
+                  cd _generated
+                  git init --object-format=sha256
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git branch --move _generated
+                  git add --all
+                  git commit --message ":sparkles: 更新统计"
+                  git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" _generated
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
