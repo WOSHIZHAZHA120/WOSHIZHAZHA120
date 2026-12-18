@@ -95,7 +95,6 @@ const findRole = (repository) => {
 		})
 		.then(
 			({ data }) => {
-				// GitHub answers 204 with an empty string body for empty repositories
 				const contributors = data === '' ? [] : data
 
 				if (contributors.length === 0) {
@@ -157,7 +156,7 @@ query($login: String!, $cursor: String) {
 		if (!repositoriesByName.has(pullRequest.repository.nameWithOwner)) {
 			repositoriesByName.set(pullRequest.repository.nameWithOwner, {
 				...pullRequest.repository,
-				latestRef: `PR #${pullRequest.number}`
+				latestRef: `#${pullRequest.number}`
 			})
 		}
 	}
@@ -324,11 +323,11 @@ const streaks = (days) => {
 
 	return {
 		current: {
-			days: isNotNil(liveRun) ? liveRun.days : 0,
+			dayCount: isNotNil(liveRun) ? liveRun.days : 0,
 			from: isNotNil(liveRun) ? liveRun.from : null
 		},
 		longest: {
-			days: isNotNil(longestRun) ? longestRun.days : 0,
+			dayCount: isNotNil(longestRun) ? longestRun.days : 0,
 			from: isNotNil(longestRun) ? longestRun.from : null,
 			to: isNotNil(longestRun) ? longestRun.to : null
 		}
@@ -461,7 +460,7 @@ const main = async () => {
 	const years = await fetchContributions(metadata.createdAt)
 	const { maintainedRepositories, contributedRepositories } =
 		await fetchRepositories()
-	const thisYear = String(years.at(-1).year)
+	const currentYearLabel = String(years.at(-1).year)
 
 	const days = orderBy(
 		uniqBy(
@@ -501,22 +500,24 @@ const main = async () => {
 		})
 
 		return {
-			activeDays: periodDays.filter((day) => {
+			activeDayCount: periodDays.filter((day) => {
 				return day.count > 0
 			}).length,
 			busiestDay:
 				isNotNil(busiest) && busiest.count > 0
 					? {
-							count: busiest.count,
+							contributionCount: busiest.count,
 							date: busiest.date
 						}
 					: null,
-			commits: sumField('totalCommitContributions'),
-			private: sumField('restrictedContributionsCount'),
-			reviews: sumField('totalPullRequestReviewContributions'),
-			total: sumBy(collections, (collection) => {
+			commitCount: sumField('totalCommitContributions'),
+			contributionCount: sumBy(collections, (collection) => {
 				return collection.contributionCalendar.totalContributions
-			})
+			}),
+			restrictedContributionCount: sumField(
+				'restrictedContributionsCount'
+			),
+			reviewCount: sumField('totalPullRequestReviewContributions')
 		}
 	}
 
@@ -526,7 +527,7 @@ const main = async () => {
 				isNil(repository.role) && {
 					latestRef: repository.latestRef
 				}),
-			forks: repository.forkCount,
+			forkCount: repository.forkCount,
 			language: isNotNil(repository.primaryLanguage)
 				? repository.primaryLanguage.name
 				: null,
@@ -534,7 +535,7 @@ const main = async () => {
 			...(isNotNil(repository.role) && {
 				role: repository.role
 			}),
-			stars: repository.stargazerCount
+			starCount: repository.stargazerCount
 		}
 	}
 
@@ -579,16 +580,17 @@ const main = async () => {
 		return [
 			name,
 			{
-				estimatedCommits: Math.round(score),
-				percent: Math.round((score / languageTotal) * 10000) / 100
+				estimatedCommitCount: Math.round(score),
+				percentage: Math.round((score / languageTotal) * 10000) / 100
 			}
 		]
 	})
 
+	const GENERATED_AT = new Date().toISOString()
+
 	const build = (limit) => {
 		return {
 			contributions: {
-				allTime: summarize(years, days),
 				byYear: Object.fromEntries(
 					years.map((yearContributions) => {
 						return [
@@ -598,56 +600,57 @@ const main = async () => {
 						]
 					})
 				),
-				thisYear: summarize(
+				currentYear: summarize(
 					[
 						years.at(-1)
 					],
 					days.filter((day) => {
-						return day.date.startsWith(thisYear)
+						return day.date.startsWith(currentYearLabel)
 					})
-				)
+				),
+				total: summarize(years, days)
 			},
-			generatedAt: new Date().toISOString(),
+			generatedAt: GENERATED_AT,
 			issues: {
-				closed: metadata.issuesClosed.totalCount,
-				open: metadata.issuesOpen.totalCount,
-				total: metadata.issues.totalCount
+				closedCount: metadata.issuesClosed.totalCount,
+				openCount: metadata.issuesOpen.totalCount,
+				totalCount: metadata.issues.totalCount
 			},
 			languages: Object.fromEntries(rankedLanguages.slice(0, limit)),
 			profile: {
-				followers: metadata.followers.totalCount,
-				following: metadata.following.totalCount,
-				gists: metadata.gists.totalCount,
-				joined: metadata.createdAt.slice(0, 10),
-				organizations: metadata.organizations.totalCount,
-				sponsoring: metadata.sponsorshipsAsSponsor.totalCount,
-				sponsors: metadata.sponsorshipsAsMaintainer.totalCount,
-				starred: metadata.starredRepositories.totalCount
+				followerCount: metadata.followers.totalCount,
+				followingCount: metadata.following.totalCount,
+				gistCount: metadata.gists.totalCount,
+				joinedAt: metadata.createdAt.slice(0, 10),
+				organizationCount: metadata.organizations.totalCount,
+				sponsorCount: metadata.sponsorshipsAsMaintainer.totalCount,
+				sponsoringCount: metadata.sponsorshipsAsSponsor.totalCount,
+				starredRepositoryCount: metadata.starredRepositories.totalCount
 			},
 			pullRequests: {
-				closed: metadata.prClosed.totalCount,
-				merged: metadata.prMerged.totalCount,
-				open: metadata.prOpen.totalCount,
-				total: metadata.pullRequests.totalCount
+				closedCount: metadata.prClosed.totalCount,
+				mergedCount: metadata.prMerged.totalCount,
+				openCount: metadata.prOpen.totalCount,
+				totalCount: metadata.pullRequests.totalCount
 			},
 			repos: {
 				contributed: {
-					count: publicContributed.length,
 					privateCount:
 						contributedRepositories.length -
 						publicContributed.length,
+					publicCount: publicContributed.length,
 					top: publicContributed
 						.slice(0, limit)
 						.map(toRepositoryStats)
 				},
 				maintained: {
-					count: publicMaintained.length,
-					forks: sumBy(publicMaintained, (repository) => {
+					forkCount: sumBy(publicMaintained, (repository) => {
 						return repository.forkCount
 					}),
 					privateCount:
 						maintainedRepositories.length - publicMaintained.length,
-					stars: sumBy(publicMaintained, (repository) => {
+					publicCount: publicMaintained.length,
+					starCount: sumBy(publicMaintained, (repository) => {
 						return repository.stargazerCount
 					}),
 					top: publicMaintained.slice(0, limit).map(toRepositoryStats)
@@ -667,7 +670,9 @@ const main = async () => {
 		)
 	}
 
-	const code = `const _ = ${stringify(build(TOP_COUNT))};`
+	const displayData = build(TOP_COUNT)
+	const jsonData = build(Number.POSITIVE_INFINITY)
+	const code = `const _ = ${stringify(displayData)};`
 
 	mkdirSync(dirname(OUTPUT_PNG_PATH), {
 		recursive: true
@@ -677,7 +682,7 @@ const main = async () => {
 		recursive: true
 	})
 
-	writeFileSync(OUTPUT_JSON_PATH, stringify(build(Number.POSITIVE_INFINITY)))
+	writeFileSync(OUTPUT_JSON_PATH, stringify(jsonData))
 
 	const png = new Resvg(toSvg(code), {
 		fitTo: {
