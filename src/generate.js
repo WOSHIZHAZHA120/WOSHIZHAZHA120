@@ -143,6 +143,18 @@ query($login: String!, $cursor: String) {
 	]
 }
 
+const sortRepositoriesByStarCount = (repositories) => {
+	return orderBy(
+		repositories,
+		[
+			'stargazerCount'
+		],
+		[
+			'desc'
+		]
+	)
+}
+
 const fetchRepositories = async (years) => {
 	const contributed = await fetchMergedPullRequestRepositories()
 
@@ -159,15 +171,7 @@ const fetchRepositories = async (years) => {
 		}
 	)
 
-	const repositories = orderBy(
-		committed,
-		[
-			'stargazerCount'
-		],
-		[
-			'desc'
-		]
-	)
+	const repositories = sortRepositoriesByStarCount(committed)
 
 	const roles = []
 
@@ -175,16 +179,18 @@ const fetchRepositories = async (years) => {
 		roles.push(...(await Promise.all(batch.map(findRole))))
 	}
 
-	const maintainedRepositories = repositories
-		.map((repository, index) => {
-			return {
-				...repository,
-				role: roles[index]
-			}
-		})
-		.filter((repository) => {
-			return isNotNil(repository.role)
-		})
+	const maintainedRepositories = sortRepositoriesByStarCount(
+		repositories
+			.map((repository, index) => {
+				return {
+					...repository,
+					role: roles[index]
+				}
+			})
+			.filter((repository) => {
+				return isNotNil(repository.role)
+			})
+	)
 
 	const maintainedNames = new Set(
 		maintainedRepositories.map((repository) => {
@@ -192,9 +198,11 @@ const fetchRepositories = async (years) => {
 		})
 	)
 
-	const contributedRepositories = contributed.filter((repository) => {
-		return !maintainedNames.has(repository.nameWithOwner)
-	})
+	const contributedRepositories = sortRepositoriesByStarCount(
+		contributed.filter((repository) => {
+			return !maintainedNames.has(repository.nameWithOwner)
+		})
+	)
 
 	return {
 		contributedRepositories,
