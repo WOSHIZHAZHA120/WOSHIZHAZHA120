@@ -9,7 +9,6 @@ import {
 	isNotNil,
 	maxBy,
 	orderBy,
-	partition,
 	range,
 	sum,
 	sumBy,
@@ -64,25 +63,6 @@ const REPOSITORY_FIELDS = `
 	stargazerCount
 	forkCount`
 
-const paginateRepositories = async (field, filterArguments) => {
-	const { user } = await octokit.graphql.paginate(
-		`
-query($login: String!, $cursor: String) {
-	user(login: $login) {
-		${field}(first: 100, after: $cursor, ${filterArguments}) {
-			pageInfo { hasNextPage endCursor }
-			nodes {${REPOSITORY_FIELDS}}
-		}
-	}
-}`,
-		{
-			login: LOGIN
-		}
-	)
-
-	return user[field].nodes
-}
-
 const findRole = (repository) => {
 	const nameParts = repository.nameWithOwner.split('/')
 
@@ -97,11 +77,8 @@ const findRole = (repository) => {
 			({ data }) => {
 				const contributors = data === '' ? [] : data
 
-				if (contributors.length === 0) {
-					return repository.own ? 'owner' : null
-				}
-
 				if (
+					contributors.length === 0 ||
 					contributors[0].type !== 'User' ||
 					contributors[0].login.toLowerCase() !== LOGIN.toLowerCase()
 				) {
@@ -166,40 +143,24 @@ query($login: String!, $cursor: String) {
 	]
 }
 
-const fetchRepositories = async () => {
-	const fetchedRepositories = await Promise.all([
-		paginateRepositories('repositories', 'ownerAffiliations: OWNER'),
-		fetchMergedPullRequestRepositories()
-	])
+const fetchRepositories = async (years) => {
+	const contributed = await fetchMergedPullRequestRepositories()
 
-	const owned = fetchedRepositories[0]
-	const contributed = fetchedRepositories[1]
-
-	const ownedNames = new Set(
-		owned.map((repository) => {
+	const committed = uniqBy(
+		years.flatMap((yearContributions) => {
+			return yearContributions.commitContributionsByRepository.map(
+				(commitContribution) => {
+					return commitContribution.repository
+				}
+			)
+		}),
+		(repository) => {
 			return repository.nameWithOwner
-		})
+		}
 	)
 
 	const repositories = orderBy(
-		[
-			...owned.map((repository) => {
-				return {
-					...repository,
-					own: true
-				}
-			}),
-			...contributed
-				.filter((repository) => {
-					return !ownedNames.has(repository.nameWithOwner)
-				})
-				.map((repository) => {
-					return {
-						...repository,
-						own: false
-					}
-				})
-		],
+		committed,
 		[
 			'stargazerCount'
 		],
@@ -214,21 +175,30 @@ const fetchRepositories = async () => {
 		roles.push(...(await Promise.all(batch.map(findRole))))
 	}
 
-	const split = partition(
-		repositories.map((repository, index) => {
+	const maintainedRepositories = repositories
+		.map((repository, index) => {
 			return {
 				...repository,
 				role: roles[index]
 			}
-		}),
-		(repository) => {
+		})
+		.filter((repository) => {
 			return isNotNil(repository.role)
-		}
+		})
+
+	const maintainedNames = new Set(
+		maintainedRepositories.map((repository) => {
+			return repository.nameWithOwner
+		})
 	)
 
+	const contributedRepositories = contributed.filter((repository) => {
+		return !maintainedNames.has(repository.nameWithOwner)
+	})
+
 	return {
-		contributedRepositories: split[1],
-		maintainedRepositories: split[0]
+		contributedRepositories,
+		maintainedRepositories
 	}
 }
 
@@ -459,7 +429,7 @@ const main = async () => {
 	const metadata = await fetchMetadata()
 	const years = await fetchContributions(metadata.createdAt)
 	const { maintainedRepositories, contributedRepositories } =
-		await fetchRepositories()
+		await fetchRepositories(years)
 	const currentYearLabel = String(years.at(-1).year)
 
 	const days = orderBy(
