@@ -4,10 +4,16 @@
 		"actions": {
 			"source": {
 				"organizeImports": "on",
+				"useGraphqlSortedArguments": "on",
+				"useGraphqlSortedDefinitions": "on",
+				"useGraphqlSortedVariables": "on",
 				"useSortedAttributes": "on",
+				"useSortedEnumMembers": "on",
 				"useSortedInterfaceMembers": "on",
 				"useSortedKeys": "on",
-				"useSortedPackageJson": "on"
+				"useSortedPackageJson": "on",
+				"useSortedSelectionSet": "on",
+				"useSortedTypeFields": "on"
 			}
 		},
 		"enabled": true
@@ -37,6 +43,7 @@
 		}
 	},
 	"javascript": {
+		"experimentalEmbeddedSnippetsEnabled": true,
 		"formatter": {
 			"arrowParentheses": "always",
 			"quoteStyle": "single",

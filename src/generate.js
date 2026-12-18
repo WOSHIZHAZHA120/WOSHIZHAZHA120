@@ -14,6 +14,7 @@ import {
 	sumBy,
 	uniqBy
 } from 'es-toolkit'
+import gql from 'graphql-tag'
 import { escape as encode } from 'he'
 import { common, createLowlight } from 'lowlight'
 import { Octokit } from 'octokit'
@@ -35,26 +36,59 @@ const octokit = new Octokit({
 	auth: TOKEN
 })
 
-const METADATA_QUERY = `
-query($login: String!) {
-	user(login: $login) {
-		createdAt
-		followers { totalCount }
-		following { totalCount }
-		starredRepositories { totalCount }
-		sponsorshipsAsMaintainer { totalCount }
-		sponsorshipsAsSponsor { totalCount }
-		gists { totalCount }
-		organizations { totalCount }
-		pullRequests { totalCount }
-		prOpen: pullRequests(states: OPEN) { totalCount }
-		prMerged: pullRequests(states: MERGED) { totalCount }
-		prClosed: pullRequests(states: CLOSED) { totalCount }
-		issues { totalCount }
-		issuesOpen: issues(states: OPEN) { totalCount }
-		issuesClosed: issues(states: CLOSED) { totalCount }
+const toGraphqlString = (document) => {
+	return document.loc.source.body
+}
+
+const METADATA_QUERY = gql`
+	query Metadata($login: String!) {
+		user(login: $login) {
+			createdAt
+			followers {
+				totalCount
+			}
+			following {
+				totalCount
+			}
+			gists {
+				totalCount
+			}
+			issues {
+				totalCount
+			}
+			issuesClosed: issues(states: CLOSED) {
+				totalCount
+			}
+			issuesOpen: issues(states: OPEN) {
+				totalCount
+			}
+			organizations {
+				totalCount
+			}
+			prClosed: pullRequests(states: CLOSED) {
+				totalCount
+			}
+			prMerged: pullRequests(states: MERGED) {
+				totalCount
+			}
+			prOpen: pullRequests(states: OPEN) {
+				totalCount
+			}
+			pullRequests {
+				totalCount
+			}
+			sponsorshipsAsMaintainer {
+				totalCount
+			}
+			sponsorshipsAsSponsor {
+				totalCount
+			}
+			starredRepositories {
+				totalCount
+			}
+		}
 	}
-}`
+`
 
 const REPOSITORY_FIELDS = `
 	nameWithOwner
@@ -104,7 +138,7 @@ const findRole = (repository) => {
 }
 
 const fetchMetadata = async () => {
-	const { user } = await octokit.graphql(METADATA_QUERY, {
+	const { user } = await octokit.graphql(toGraphqlString(METADATA_QUERY), {
 		login: LOGIN
 	})
 
@@ -113,15 +147,15 @@ const fetchMetadata = async () => {
 
 const fetchMergedPullRequestRepositories = async () => {
 	const { user } = await octokit.graphql.paginate(
-		`
-query($login: String!, $cursor: String) {
+		toGraphqlString(gql`
+query MergedPullRequestRepositories($login: String!, $cursor: String) {
 	user(login: $login) {
 		pullRequests(first: 100, after: $cursor, states: MERGED, orderBy: {field: CREATED_AT, direction: DESC}) {
 			pageInfo { hasNextPage endCursor }
 			nodes { number repository {${REPOSITORY_FIELDS}} }
 		}
 	}
-}`,
+}`),
 		{
 			login: LOGIN
 		}
@@ -241,7 +275,9 @@ const fetchContributions = async (createdAt) => {
 			.join('\n')
 
 		const { user } = await octokit.graphql(
-			`query($login: String!) { user(login: $login) { ${body} } }`,
+			toGraphqlString(
+				gql`query Contributions($login: String!) { user(login: $login) { ${body} } }`
+			),
 			{
 				login: LOGIN
 			}
