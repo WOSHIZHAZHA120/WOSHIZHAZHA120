@@ -1,0 +1,474 @@
+{
+    "contributions": {
+        "byYear": {
+            "2019": 3,
+            "2020": 41,
+            "2021": 25,
+            "2022": 759,
+            "2023": 305,
+            "2024": 793,
+            "2025": 362,
+            "2026": 423
+        },
+        "currentYear": {
+            "activeDayCount": 82,
+            "busiestDay": {
+                "contributionCount": 36,
+                "date": "2026-03-29"
+            },
+            "commitCount": 410,
+            "contributionCount": 423,
+            "restrictedContributionCount": 0,
+            "reviewCount": 6
+        },
+        "total": {
+            "activeDayCount": 609,
+            "busiestDay": {
+                "contributionCount": 38,
+                "date": "2022-11-24"
+            },
+            "commitCount": 2540,
+            "contributionCount": 2711,
+            "restrictedContributionCount": 21,
+            "reviewCount": 8
+        }
+    },
+    "generatedAt": "2026-12-26T04:26:02.540Z",
+    "issues": {
+        "closedCount": 57,
+        "openCount": 5,
+        "totalCount": 62
+    },
+    "languages": {
+        "Batchfile": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "Blade": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "C": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "C++": {
+            "estimatedCommitCount": 4,
+            "percentage": 0.14
+        },
+        "CMake": {
+            "estimatedCommitCount": 0,
+            "percentage": 0.01
+        },
+        "CSS": {
+            "estimatedCommitCount": 4,
+            "percentage": 0.14
+        },
+        "Dockerfile": {
+            "estimatedCommitCount": 6,
+            "percentage": 0.24
+        },
+        "GLSL": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "HTML": {
+            "estimatedCommitCount": 6,
+            "percentage": 0.25
+        },
+        "Hack": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "Java": {
+            "estimatedCommitCount": 5,
+            "percentage": 0.2
+        },
+        "JavaScript": {
+            "estimatedCommitCount": 123,
+            "percentage": 4.86
+        },
+        "Less": {
+            "estimatedCommitCount": 0,
+            "percentage": 0.01
+        },
+        "Lua": {
+            "estimatedCommitCount": 5,
+            "percentage": 0.18
+        },
+        "Makefile": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "NSIS": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "PHP": {
+            "estimatedCommitCount": 1350,
+            "percentage": 53.2
+        },
+        "Python": {
+            "estimatedCommitCount": 12,
+            "percentage": 0.46
+        },
+        "Rust": {
+            "estimatedCommitCount": 7,
+            "percentage": 0.28
+        },
+        "SCSS": {
+            "estimatedCommitCount": 137,
+            "percentage": 5.41
+        },
+        "Shell": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "Slint": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        },
+        "TypeScript": {
+            "estimatedCommitCount": 253,
+            "percentage": 9.99
+        },
+        "Vue": {
+            "estimatedCommitCount": 625,
+            "percentage": 24.62
+        },
+        "ucode": {
+            "estimatedCommitCount": 0,
+            "percentage": 0
+        }
+    },
+    "profile": {
+        "followerCount": 22,
+        "followingCount": 9,
+        "gistCount": 0,
+        "joinedAt": "2019-07-04",
+        "organizationCount": 9,
+        "sponsorCount": 0,
+        "sponsoringCount": 0,
+        "starredRepositoryCount": 0
+    },
+    "pullRequests": {
+        "closedCount": 21,
+        "mergedCount": 41,
+        "openCount": 0,
+        "totalCount": 62
+    },
+    "repos": {
+        "contributed": {
+            "privateCount": 1,
+            "publicCount": 21,
+            "top": [
+                {
+                    "forkCount": 1871,
+                    "language": "TypeScript",
+                    "latestRef": "#2878",
+                    "name": "tusen-ai/naive-ui",
+                    "starCount": 18652
+                },
+                {
+                    "forkCount": 815,
+                    "language": "Rust",
+                    "latestRef": "#563",
+                    "name": "libnyanpasu/clash-nyanpasu",
+                    "starCount": 13414
+                },
+                {
+                    "forkCount": 620,
+                    "language": "TypeScript",
+                    "latestRef": "#166",
+                    "name": "wxt-dev/wxt",
+                    "starCount": 10881
+                },
+                {
+                    "forkCount": 134,
+                    "language": "TypeScript",
+                    "latestRef": "#342",
+                    "name": "YunYouJun/valaxy",
+                    "starCount": 1135
+                },
+                {
+                    "forkCount": 92,
+                    "language": "Lua",
+                    "latestRef": "#765",
+                    "name": "26F-Studio/Techmino",
+                    "starCount": 945
+                },
+                {
+                    "forkCount": 63,
+                    "language": "PHP",
+                    "latestRef": "#309",
+                    "name": "innocenzi/laravel-vite",
+                    "starCount": 594
+                },
+                {
+                    "forkCount": 42,
+                    "language": "PHP",
+                    "latestRef": "#20",
+                    "name": "hybridly/hybridly",
+                    "starCount": 591
+                },
+                {
+                    "forkCount": 396,
+                    "language": "PHP",
+                    "latestRef": "#574",
+                    "name": "Cvolton/GMDprivateServer",
+                    "starCount": 495
+                },
+                {
+                    "forkCount": 32,
+                    "language": "TypeScript",
+                    "latestRef": "#113",
+                    "name": "samrum/vite-plugin-web-extension",
+                    "starCount": 356
+                },
+                {
+                    "forkCount": 379,
+                    "language": null,
+                    "latestRef": "#388",
+                    "name": "thank-you-php/thank-you-php",
+                    "starCount": 349
+                },
+                {
+                    "forkCount": 17,
+                    "language": "PHP",
+                    "latestRef": "#12",
+                    "name": "alphasnow/aliyun-oss-laravel",
+                    "starCount": 181
+                },
+                {
+                    "forkCount": 54,
+                    "language": "JavaScript",
+                    "latestRef": "#76",
+                    "name": "gd-programming/gd.docs",
+                    "starCount": 175
+                },
+                {
+                    "forkCount": 31,
+                    "language": "C++",
+                    "latestRef": "#15",
+                    "name": "Wyliemaster/GD-Decompiled",
+                    "starCount": 145
+                },
+                {
+                    "forkCount": 9,
+                    "language": "JavaScript",
+                    "latestRef": "#10",
+                    "name": "huanmieSAA/iotranslate",
+                    "starCount": 24
+                },
+                {
+                    "forkCount": 3,
+                    "language": "Python",
+                    "latestRef": "#348",
+                    "name": "A-Minos/nonebot-plugin-tetris-stats",
+                    "starCount": 20
+                },
+                {
+                    "forkCount": 1,
+                    "language": "Lua",
+                    "latestRef": "#7",
+                    "name": "MrZ626/modern_tetris_cn_community",
+                    "starCount": 8
+                },
+                {
+                    "forkCount": 2,
+                    "language": "Lua",
+                    "latestRef": "#10",
+                    "name": "26F-Studio/zita_revive",
+                    "starCount": 3
+                },
+                {
+                    "forkCount": 1,
+                    "language": "Vue",
+                    "latestRef": "#8",
+                    "name": "A-Minos/tetris-stats-templates-new",
+                    "starCount": 1
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "latestRef": "#4",
+                    "name": "26F-Studio/io-toolbox",
+                    "starCount": 1
+                },
+                {
+                    "forkCount": 0,
+                    "language": null,
+                    "latestRef": "#1",
+                    "name": "MianSoft/gdlike-skin-tetr.io",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "JavaScript",
+                    "latestRef": "#1",
+                    "name": "MianSoft-Studio/TETR.IO-Streamer",
+                    "starCount": 0
+                }
+            ]
+        },
+        "maintained": {
+            "forkCount": 1,
+            "privateCount": 4,
+            "publicCount": 20,
+            "starCount": 15,
+            "top": [
+                {
+                    "forkCount": 0,
+                    "language": "PHP",
+                    "name": "Endless-Spike-Studio/Endless-Services-Backend",
+                    "role": "owner",
+                    "starCount": 9
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "A-Minos/tetris-stats-templates",
+                    "role": "lead",
+                    "starCount": 3
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "Endless-Spike-Studio/Endless-Services-Frontend",
+                    "role": "owner",
+                    "starCount": 1
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Dockerfile",
+                    "name": "Endless-Spike-Studio/Endless-Services-Runtime",
+                    "role": "owner",
+                    "starCount": 1
+                },
+                {
+                    "forkCount": 0,
+                    "language": "TypeScript",
+                    "name": "A-Minos/tetrio-chinese",
+                    "role": "owner",
+                    "starCount": 1
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "gbdjxgp/geometrydashchinese.com",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "TypeScript",
+                    "name": "c794b7b0331e4cf3/BitterSweetNext",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Java",
+                    "name": "AstralParadoxTeam/BioSystem",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "26F-Studio/toolbox",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "PawTeamClub/website",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "Abnormal-Cat/abnormalcat.cn",
+                    "role": "lead",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "PHP",
+                    "name": "Endless-Spike-Studio/Geometry-Dash-Library",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 1,
+                    "language": "C++",
+                    "name": "Endless-Spike-Studio/Endless-Services-Connector",
+                    "role": "lead",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "d999effdab3c2783/zhazha120.cn",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "JavaScript",
+                    "name": "c794b7b0331e4cf3/InkFunPoetryStudio",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "JavaScript",
+                    "name": "WOSHIZHAZHA120/WOSHIZHAZHA120",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "PHP",
+                    "name": "GMDtools/Services",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Python",
+                    "name": "d999effdab3c2783/Z_BOT",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "HTML",
+                    "name": "d999effdab3c2783/we_desktop",
+                    "role": "owner",
+                    "starCount": 0
+                },
+                {
+                    "forkCount": 0,
+                    "language": "Vue",
+                    "name": "c794b7b0331e4cf3/BehaviorSystem",
+                    "role": "owner",
+                    "starCount": 0
+                }
+            ]
+        }
+    },
+    "streak": {
+        "current": {
+            "dayCount": 0,
+            "from": null
+        },
+        "longest": {
+            "dayCount": 15,
+            "from": "2022-08-21",
+            "to": "2022-09-04"
+        }
+    }
+}
